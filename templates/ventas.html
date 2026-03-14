@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Reporte de Ventas</h2>
+
+    <!-- FILTROS -->
+    <form method="GET" action="/ventas" class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            {{ form.csrf_token }}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="form-label">Mes</label>
+            <select name="mes" class="form-select">
+                <option value="any">Todos</option>
+                <option>Enero</option>
+                <option>Febrero</option>
+                <option>Marzo</option>
+                <option>Abril</option>
+                <option>Mayo</option>
+                <option>Junio</option>
+                <option>Julio</option>
+                <option>Agosto</option>
+                <option>Septiembre</option>
+                <option>Octubre</option>
+                <option>Noviembre</option>
+                <option>Diciembre</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Día</label>
+            <select name="dia" class="form-select">
+                <option value="any">Todos</option>
+                <option>Lunes</option>
+                <option>Martes</option>
+                <option>Miercoles</option>
+                <option>Jueves</option>
+                <option>Viernes</option>
+                <option>Sabado</option>
+                <option>Domingo</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-primary w-100">Filtrar</button>
+        </div>
+
+    </form>
+
+
+    <!-- TABLA DE PEDIDOS -->
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID Pedido</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Pizzas</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for p in pedidos %}
+
+            <tr>
+                <td>{{ p.id_pedido }}</td>
+
+                <td>
+                    {{ p.cliente.nombre }} <br>
+                    <small>{{ p.cliente.direccion }}</small>
+                </td>
+
+                <td>{{ p.fecha }}</td>
+
+                <td>
+                    <a href="/detalle?id={{ p.id_pedido }}">VER DETALLES</a>
+                </td>
+
+                <td>
+                    <strong>${{ p.total }}</strong>
+                </td>
+            </tr>
+
+        {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Detalle del Pedido</h2>
+
+    <!-- DATOS DEL PEDIDO -->
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <p><strong>ID Pedido:</strong> {{ pedido.id_pedido }}</p>
+            <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+
+            <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+            <p><strong>Dirección:</strong> {{ pedido.cliente.direccion }}</p>
+
+            <p><strong>Total:</strong> ${{ pedido.total }}</p>
+
+        </div>
+    </div>
+
+
+    <!-- TABLA DE PIZZAS -->
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Pizza</th>
+                <th>Tamaño</th>
+                <th>Ingredientes</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for d in detalles %}
+        <tr>
+
+            <td>{{ d.id_pizza }}</td>
+
+            <td>{{ d.pizza.tamano }}</td>
+
+            <td>{{ d.pizza.ingredientes }}</td>
+
+            <td>{{ d.cantidad }}</td>
+
+            <td>${{ d.subtotal }}</td>
+
+        </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="/ventas" class="btn btn-secondary mt-3">
+        Regresar
+    </a>
+
+</div>
+
+{% endblock %}

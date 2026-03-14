@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block content %}
+
+{% import "_macros.html" as macros %}
+
+<div class="card shadow-sm p-4 mb-4">
+    <h1 class="text-center mb-4">Registrar un Pedido</h1>
+    <form method="POST">
+        {{ form.csrf_token }}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row mb-3">
+            <div class="col-md-4">{{ macros.camponuevo(form.nombre) }}</div>
+            <div class="col-md-5">{{ macros.camponuevo(form.direccion) }}</div>
+            <div class="col-md-3">{{ macros.camponuevo(form.telefono) }}</div>
+        </div>
+
+        <hr>
+
+        <h2 class="h4 mb-3">Agregar Pizza</h2>
+        <div class="row align-items-end">
+            <div class="col-md-2">{{ macros.camponuevo(form.tamano) }}</div>
+            <div class="col-md-4">{{ macros.camponuevo(form.ingredientes) }}</div>
+            <div class="col-md-2">{{ macros.camponuevo(form.cantidad) }}</div>
+            <div class="col-md-2">
+                <button type="submit" name="accion" value="agregar" class="btn btn-primary w-100 mb-3">
+                    Añadir
+                </button>
+            </div>
+        </div>
+        
+    <hr>
+
+        <h2 class="mb-3">Detalle del Pedido</h2>
+
+        <div class="table-responsive bg-white rounded shadow-sm">
+            <table class="table table-striped table-hover w-100 mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tamaño</th>
+                        <th>Ingredientes</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th class="text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pizza in detalle %}
+                    <tr class="align-middle">
+                        <td>{{ pizza.tamano }}</td>
+                        <td>{{ pizza.ingredientes }}</td>
+                        <td>${{ "{:,.2f}".format(pizza.precio) }}</td>
+                        <td>{{ pizza.cantidad }}</td>
+                        <td class="fw-bold text-success">${{ "{:,.2f}".format(pizza.subtotal) }}</td>
+                        <td class="text-center">
+                            <a href="{{ url_for('quitar', id=loop.index0) }}" class="btn btn-outline-danger btn-sm">
+                                Quitar
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted p-4">No hay pizzas agregadas al pedido.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="text-end mt-4">
+                <button type="submit" name="accion" value="terminar" class="btn btn-success btn-lg">
+                    Finalizar Pedido
+                </button>
+            </div>
+        </div>        
+    </form>
+</div>
+
+
+{% endblock %}
