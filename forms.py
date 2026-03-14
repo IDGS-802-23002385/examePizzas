@@ -76,6 +76,9 @@ class pedidoForm(Form):
         ('Peperoni','Peperoni'),
         ('Champiñones','Champiñones')
     ])
+    fecha = DateField('Fecha', [
+        validators.DataRequired(message="La fecha es requerida")
+    ], format='%Y-%m-%d')
     cantidad = IntegerField('Cantidad', [
         validators.DataRequired(message="La cantidad es requerida"),
         validators.NumberRange(min=1, max=50, message="Cantidad no válida")

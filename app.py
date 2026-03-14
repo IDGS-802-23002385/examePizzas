@@ -36,6 +36,7 @@ def pedido():
           form.nombre.data = session["Cliente"]["nombre"]
           form.direccion.data = session["Cliente"]["direccion"]
           form.telefono.data = session["Cliente"]["telefono"]
+          form.fecha.data = date.fromisoformat(session["fecha"])
     if request.method == "POST":
         accion = request.form.get("accion")
         if accion == "agregar" and form.validate():
@@ -72,6 +73,8 @@ def pedido():
 					"direccion": form.direccion.data,
 					"telefono": form.telefono.data
 				}
+            if "fecha" not in session:
+                  session["fecha"] = form.fecha.data.strftime('%Y-%m-%d')      
             session.modified = True
             flash("Pizza agregada correctamente", "success")
             return redirect(url_for("pedido"))
@@ -105,7 +108,7 @@ def pedido():
 
             pedido = Pedido(
                 id_cliente=cliente.id_cliente,
-                fecha=date.today(),
+                fecha=form.fecha.data,
                 total=total
             )
 
@@ -137,7 +140,7 @@ def pedido():
 
             session.pop("detalle", None)
             session.pop("Cliente",None)
-
+            session.pop("fecha",None)
             return redirect(url_for("pedido"))
     return render_template("pedido.html",form=form,detalle=session.get("detalle", [])    )
 
